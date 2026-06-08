@@ -1,0 +1,244 @@
+/* Базові налаштування стилів */
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background-color: #f4f6f9;
+  color: #333;
+}
+
+h1 {
+  text-align: center;
+  color: #1a202c;
+  margin-bottom: 30px;
+  font-size: 2.2rem;
+}
+
+h2 {
+  font-size: 1.4rem;
+  color: #2d3748;
+  margin-top: 0;
+  border-bottom: 2px solid #e2e8f0;
+  padding-bottom: 10px;
+}
+
+/* Основний контейнер (Двоколонковий макет) */
+.app-container {
+  display: flex;
+  gap: 40px;
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+@media (max-width: 768px) {
+  .app-container {
+    flex-direction: column;
+  }
+}
+
+/* Ліва колонка: Список подій */
+.events-column {
+  flex: 1;
+}
+
+.event-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 16px;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+}
+
+.event-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  border-color: #cbd5e0;
+}
+
+.event-card.selected {
+  border-color: #3182ce;
+  background-color: #ebf8ff;
+  box-shadow: 0 4px 12px rgba(49, 130, 206, 0.15);
+}
+
+.event-card h3 {
+  margin: 0 0 10px 0;
+  color: #2b6cb0;
+}
+
+.event-card p {
+  color: #4a5568;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  margin: 0 0 15px 0;
+}
+
+.event-details {
+  display: flex;
+  gap: 20px;
+  color: #718096;
+  font-size: 0.85rem;
+}
+
+.event-details span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Права колонка: Схема залу */
+.booking-column {
+  flex: 1;
+  background: #ffffff;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  padding: 30px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+  min-height: 400px;
+}
+
+.no-selection-text {
+  color: #a0aec0;
+  text-align: center;
+  margin-top: 100px;
+  font-size: 1.1rem;
+}
+
+/* Сцена / Екран */
+.screen {
+  width: 100%;
+  height: 24px;
+  background: linear-gradient(180deg, #cbd5e0 0%, #a0aec0 100%);
+  text-align: center;
+  margin-bottom: 40px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: bold;
+  letter-spacing: 2px;
+  color: #4a5568;
+  line-height: 24px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+/* Сітка місць */
+.seats-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  margin-bottom: 30px;
+}
+
+/* Кнопка місця (Крісло) */
+.seat-button {
+  padding: 12px 5px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e0;
+  background-color: #ffffff;
+  color: #2d3748;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  font-size: 0.9rem;
+}
+
+.seat-button:hover:not(:disabled) {
+  background-color: #f7fafc;
+  border-color: #4a5568;
+  transform: scale(1.05);
+}
+
+/* Стан місця: Обрано */
+.seat-button.selected {
+  background-color: #48bb78;
+  border-color: #38a169;
+  color: #ffffff;
+}
+
+/* Стан місця: Продано (Зайнято) */
+.seat-button:disabled {
+  background-color: #edf2f7;
+  border-color: #e2e8f0;
+  color: #a0aec0;
+  cursor: not-allowed;
+  font-weight: normal;
+}
+
+.seat-price {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: normal;
+  margin-top: 4px;
+  color: #718096;
+}
+
+.seat-button.selected .seat-price {
+  color: #e6fffa;
+}
+
+.seat-button:disabled .seat-price {
+  color: #cbd5e0;
+}
+
+/* Панель підтвердження замовлення */
+.checkout-panel {
+  padding: 20px;
+  background-color: #f7fafc;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+  margin-top: 20px;
+}
+
+.checkout-panel p {
+  margin: 0 0 10px 0;
+  font-size: 1rem;
+}
+
+.checkout-button {
+  width: 100%;
+  padding: 12px;
+  background-color: #3182ce;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: background-color 0.2s;
+}
+
+.checkout-button:hover:not(:disabled) {
+  background-color: #2b6cb0;
+}
+
+.checkout-button:disabled {
+  background-color: #a0aec0;
+  cursor: not-allowed;
+}
+
+/* Повідомлення про статус (Успіх / Помилка) */
+.status-message {
+  margin-top: 15px;
+  padding: 12px;
+  border-radius: 6px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.status-message.success {
+  background-color: #c6f6d5;
+  color: #22543d;
+  border: 1px solid #9ae6b4;
+}
+
+.status-message.error {
+  background-color: #fed7d7;
+  color: #742a2a;
+  border: 1px solid #feb2b2;
+}

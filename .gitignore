@@ -1,0 +1,10 @@
+# Ігнорування залежності
+node_modules/
+ticket-booking-frontend/node_modules/
+ticket-booking-backend/node_modules/
+
+# Ігнорування секрети та конфіги розробника
+.env
+.DS_Store
+.vscode/
+dist/
